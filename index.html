@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naymur Rahman's Portfolio</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            neonAccent: '#C5F87A',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Force browser scrollbars and inputs into dark rendering natively */
+    html {
+      color-scheme: dark;
+    }
+
+    /* Custom Animated Cursor Reset */
+    @media (min-width: 768px) {
+      html, body, a, button, [onclick] {
+        cursor: none !important;
+      }
+    }
+
+    .glassmorphism {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .aurora-glow {
+      filter: blur(140px);
+      will-change: transform;
+    }
+    .page-view {
+      transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+    }
+    .page-view.hidden {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    /* Geometric Grid Pattern for Services Page */
+    .grid-overlay {
+      background-size: 40px 40px;
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    }
+
+    /* Advanced Frosted Glassmorphism with 5% white fill */
+    .dashboard-glass {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Continuous Infinite Logo Ticker Animations */
+    @keyframes ticker-slide {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker-slide 22s linear infinite;
+    }
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* About Page Specific Layout Styles */
+    .about-glass {
+      background: var(--about-glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--about-glass-border);
+    }
+    .about-text-gradient {
+      background: var(--about-text-gradient);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    @keyframes marquee-scroll {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-33.3333%, 0, 0);
+      }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 25s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Liquid Cursor Optimization */
+    #liquid-cursor {
+      will-change: transform;
+      box-shadow: 0 0 20px rgba(197, 248, 122, 0.35);
+      transition: background-color 0.25s, border-color 0.25s, width 0.25s, height 0.25s, box-shadow 0.25s;
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 overflow-x-hidden relative min-h-screen selection:bg-neonAccent selection:text-zinc-950">
+
+  <!-- ORGANIC LIQUID SPRING CURSOR (HIDDEN ON TOUCH DEVICES) -->
+  <div id="liquid-cursor" class="fixed top-0 left-0 w-5 h-5 bg-neonAccent rounded-full pointer-events-none z-[9999] opacity-0 hidden md:block"></div>
+
+  <!-- BACKGROUND AURORA EFFECTS -->
+  <div class="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] rounded-full bg-neonAccent/10 aurora-glow pointer-events-none z-0"></div>
+  <div class="absolute top-[35%] right-[-10%] w-[500px] h-[500px] rounded-full bg-emerald-500/10 aurora-glow pointer-events-none z-0"></div>
+  <div class="absolute bottom-[10%] left-[10%] w-[500px] h-[500px] rounded-full bg-neonAccent/5 aurora-glow pointer-events-none z-0"></div>
+
+  <!-- FLOATING PILL NAVIGATION BAR -->
+  <header class="fixed top-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-7xl z-50 rounded-full border border-white/10 bg-zinc-950/75 backdrop-blur-md transition-all duration-300">
+    <div class="px-6 md:px-8 h-16 md:h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" onclick="switchPage('home')" class="flex items-center gap-2 group">
+        <span class="w-8 h-8 rounded-lg bg-neonAccent flex items-center justify-center text-zinc-950 font-extrabold text-lg tracking-tighter">A</span>
+        <span class="font-bold text-base md:text-xl tracking-tight text-white group-hover:text-neonAccent transition-colors">AURA<span class="text-neonAccent group-hover:text-white">.DEV</span></span>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+        <button onclick="switchPage('home')" id="nav-home" class="nav-link text-white hover:text-neonAccent transition-colors">Home</button>
+        <button onclick="switchPage('services')" id="nav-services" class="nav-link hover:text-neonAccent transition-colors">Services</button>
+        <button onclick="switchPage('projects')" id="nav-projects" class="nav-link hover:text-neonAccent transition-colors">Projects</button>
+        <button onclick="switchPage('about')" id="nav-about" class="nav-link hover:text-neonAccent transition-colors">About</button>
+        <button onclick="switchPage('contact')" id="nav-contact" class="nav-link hover:text-neonAccent transition-colors">Contact</button>
+      </nav>
+
+      <!-- Corner Call & Mobile Buttons -->
+      <div class="flex items-center gap-4">
+        <a href="tel:+1234567890" class="hidden sm:flex items-center gap-2 px-5 py-2.5 rounded-full border border-neonAccent text-neonAccent font-medium text-sm hover:bg-neonAccent hover:text-zinc-950 transition-all duration-300 shadow-[0_0_15px_rgba(197,248,122,0.15)]">
+          <i class="fa-solid fa-phone text-xs"></i>
+          <span>Call Me</span>
+        </a>
+        
+        <!-- Mobile Menu Toggle -->
+        <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:text-neonAccent transition">
+          <i class="fa-solid fa-bars" id="menu-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full p-4 rounded-3xl border border-white/10 bg-zinc-950/95 backdrop-blur-lg flex flex-col gap-2 mt-2 text-zinc-300 font-medium">
+      <button onclick="switchPage('home'); toggleMobileMenu();" class="text-left px-4 py-3 rounded-xl hover:bg-white/5 hover:text-neonAccent transition">Home</button>
+      <button onclick="switchPage('services'); toggleMobileMenu();" class="text-left px-4 py-3 rounded-xl hover:bg-white/5 hover:text-neonAccent transition">Services</button>
+      <button onclick="switchPage('projects'); toggleMobileMenu();" class="text-left px-4 py-3 rounded-xl hover:bg-white/5 hover:text-neonAccent transition">Projects</button>
+      <button onclick="switchPage('about'); toggleMobileMenu();" class="text-left px-4 py-3 rounded-xl hover:bg-white/5 hover:text-neonAccent transition">About</button>
+      <button onclick="switchPage('contact'); toggleMobileMenu();" class="text-left px-4 py-3 rounded-xl hover:bg-white/5 hover:text-neonAccent transition">Contact</button>
+      <a href="tel:+1234567890" class="flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-neonAccent text-zinc-950 font-bold mt-2">
+        <i class="fa-solid fa-phone text-sm"></i>
+        <span>Call Me</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <main class="relative z-10 pt-28 md:pt-32">
+
+    <!-- PAGE 1: HOME VIEW -->
+    <div id="page-home" class="page-view max-w-7xl mx-auto px-6 py-12 md:py-20">
+      
+      <!-- HERO SECTION -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <!-- Hero Text Left -->
+        <div class="lg:col-span-7 flex flex-col justify-center space-y-8">
+          <div class="inline-flex items-center gap-2 bg-zinc-900/80 border border-white/10 px-4 py-1.5 rounded-full w-fit">
+            <span class="flex h-2 w-2 relative">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neonAccent opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-neonAccent"></span>
+            </span>
+            <span class="text-xs font-semibold tracking-wide text-zinc-300 uppercase">Available for select contracts</span>
+          </div>
+
+          <!-- Main Heading simplified with static Development text -->
+          <h1 class="text-5xl md:text-6xl xl:text-7xl font-extrabold text-white tracking-tight leading-[1.1]">
+            Hi, I'm Naymur Rahman<br class="hidden md:block">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonAccent to-emerald-400"></span>
+          </h1>
+
+          <p class="text-zinc-400 text-lg max-w-xl leading-relaxed">
+            I craft immersive, performance-driven digital interfaces, bridging elegant design with modern client-side architectures.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <button onclick="switchPage('projects')" class="px-8 py-4 rounded-full bg-neonAccent text-zinc-950 font-bold hover:shadow-[0_0_25px_rgba(197,248,122,0.45)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 text-center">
+              View My Work
+            </button>
+            <button onclick="switchPage('services')" class="px-8 py-4 rounded-full border border-white/10 text-white font-semibold bg-white/5 hover:bg-white/10 hover:border-white/20 transition-all duration-300 text-center">
+              My Services
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Graphic Right -->
+        <div class="lg:col-span-5 relative flex justify-center items-center">
+          <div class="relative w-full max-w-[420px] aspect-[4/5] rounded-[32px] overflow-hidden group shadow-2xl">
+            <img 
+              src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80" 
+              alt="Artistic designer illustration" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent opacity-80"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- METRICS & STATUS DASHBOARD SECTION -->
+      <section class="mt-20 grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 relative z-10">
+        <!-- Experience Card -->
+        <div class="p-6 rounded-3xl glassmorphism flex flex-col justify-between hover:border-neonAccent/25 transition-colors duration-300">
+          <div class="flex items-center justify-between text-zinc-400">
+            <span class="text-xs font-semibold tracking-wider uppercase">Experience</span>
+            <i class="fa-solid fa-briefcase text-neonAccent"></i>
+          </div>
+          <div class="mt-8">
+            <h3 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">5+ Years</h3>
+            <p class="text-zinc-500 text-xs mt-1">Design & Front-End</p>
+          </div>
+        </div>
+
+        <!-- Projects Delivered Card -->
+        <div class="p-6 rounded-3xl glassmorphism flex flex-col justify-between hover:border-neonAccent/25 transition-colors duration-300">
+          <div class="flex items-center justify-between text-zinc-400">
+            <span class="text-xs font-semibold tracking-wider uppercase">Delivered</span>
+            <i class="fa-solid fa-circle-check text-neonAccent"></i>
+          </div>
+          <div class="mt-8">
+            <h3 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">40+</h3>
+            <p class="text-zinc-500 text-xs mt-1">Projects Completed</p>
+          </div>
+        </div>
+
+        <!-- Happy Clients Card -->
+        <div class="p-6 rounded-3xl glassmorphism flex flex-col justify-between hover:border-neonAccent/25 transition-colors duration-300">
+          <div class="flex items-center justify-between text-zinc-400">
+            <span class="text-xs font-semibold tracking-wider uppercase">Happy Clients</span>
+            <i class="fa-solid fa-face-smile text-neonAccent"></i>
+          </div>
+          <div class="mt-8">
+            <h3 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">99%</h3>
+            <p class="text-zinc-500 text-xs mt-1">Positive Feedback</p>
+          </div>
+        </div>
+
+        <!-- Current Availability Card -->
+        <div class="p-6 rounded-3xl bg-neonAccent/5 border border-neonAccent/20 flex flex-col justify-between hover:border-neonAccent/40 transition-colors duration-300">
+          <div class="flex items-center justify-between">
+            <span class="text-neonAccent text-xs font-bold tracking-wider uppercase">Availability</span>
+            <span class="flex h-2.5 w-2.5 relative">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-neonAccent opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-neonAccent"></span>
+            </span>
+          </div>
+          <div class="mt-8">
+            <h3 class="text-lg md:text-xl font-bold text-white tracking-tight">Active for Hire</h3>
+            <p class="text-zinc-400 text-xs mt-1">Open for Q3 2026 roles</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRENDING THIS WEEK SECTION -->
+      <section class="mt-28 pt-16 border-t border-white/5">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+          <div>
+            <span class="text-neonAccent text-xs font-bold uppercase tracking-wider">Curated Highlights</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight mt-2">Trending This Week</h2>
+          </div>
+          <p class="text-zinc-400 max-w-sm text-sm leading-relaxed">
+            A quick look at my most popular interactive elements and digital layouts active this week.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1 -->
+          <div class="p-5 rounded-3xl glassmorphism group hover:border-neonAccent/20 transition duration-300">
+            <div class="aspect-video w-full rounded-2xl overflow-hidden mb-4">
+              <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=500&q=80" alt="Trending project" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
+            </div>
+            <span class="px-2.5 py-1 rounded bg-neonAccent/10 text-neonAccent text-[10px] font-bold uppercase tracking-widest">Interface Design</span>
+            <h3 class="text-lg font-bold text-white mt-3 mb-1">Aether Dashboard v2</h3>
+            <p class="text-zinc-400 text-xs leading-relaxed">A dark visual console featuring micro-animations, customizable settings, and modular widgets.</p>
+          </div>
+          <!-- Card 2 -->
+          <div class="p-5 rounded-3xl glassmorphism group hover:border-neonAccent/20 transition duration-300">
+            <div class="aspect-video w-full rounded-2xl overflow-hidden mb-4">
+              <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=500&q=80" alt="Trending project" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
+            </div>
+            <span class="px-2.5 py-1 rounded bg-neonAccent/10 text-neonAccent text-[10px] font-bold uppercase tracking-widest">Front-End System</span>
+            <h3 class="text-lg font-bold text-white mt-3 mb-1">Fluid Core Icons</h3>
+            <p class="text-zinc-400 text-xs leading-relaxed">An optimized, SVG-based responsive icon bundle configured for rapid developer implementation.</p>
+          </div>
+          <!-- Card 3 -->
+          <div class="p-5 rounded-3xl glassmorphism group hover:border-neonAccent/20 transition duration-300">
+            <div class="aspect-video w-full rounded-2xl overflow-hidden mb-4">
+              <img src="https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=500&q=80" alt="Trending project" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
+            </div>
+            <span class="px-2.5 py-1 rounded bg-neonAccent/10 text-neonAccent text-[10px] font-bold uppercase tracking-widest">Web3 Architecture</span>
+            <h3 class="text-lg font-bold text-white mt-3 mb-1">Vivid Web3 Boilerplate</h3>
+            <p class="text-zinc-400 text-xs leading-relaxed">A clean, functional package for managing secure wallet interactions and customized smart-contracts.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ARTICLES / WRITINGS SECTION -->
+      <section class="mt-28 pt-16 border-t border-white/5">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+          <div>
+            <span class="text-neonAccent text-xs font-bold uppercase tracking-wider">Insights & Thought Leadership</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight mt-2">Articles & Publications</h2>
+          </div>
+          <p class="text-zinc-400 max-w-sm text-sm leading-relaxed">
+            Explorations into interface design parameters, system usability, and front-end code optimization.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Article 1 -->
+          <article class="p-6 rounded-3xl glassmorphism flex flex-col justify-between group hover:border-neonAccent/20 transition-all duration-300">
+            <div>
+              <div class="flex items-center gap-3 text-zinc-500 text-xs mb-4">
+                <span>March 12, 2025</span>
+                <span>•</span>
+                <span>6 min read</span>
+              </div>
+              <h3 class="text-lg font-bold text-white group-hover:text-neonAccent transition-colors mb-2">
+                Designing for the Decentralized Web: Principles of Web3 UX
+              </h3>
+              <p class="text-zinc-400 text-xs leading-relaxed mb-6">
+                Analyzing interface architectures that demystify wallet connection status, transaction execution latency, and block confirmation steps.
+              </p>
+            </div>
+            <a href="#" class="inline-flex items-center gap-1.5 text-xs text-neonAccent font-semibold hover:underline">
+              Read Article <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+          </article>
+
+          <!-- Article 2 -->
+          <article class="p-6 rounded-3xl glassmorphism flex flex-col justify-between group hover:border-neonAccent/20 transition-all duration-300">
+            <div>
+              <div class="flex items-center gap-3 text-zinc-500 text-xs mb-4">
+                <span>February 28, 2025</span>
+                <span>•</span>
+                <span>4 min read</span>
+              </div>
+              <h3 class="text-lg font-bold text-white group-hover:text-neonAccent transition-colors mb-2">
+                Tailwind CSS Configurations for Premium Dark Interfaces
+              </h3>
+              <p class="text-zinc-400 text-xs leading-relaxed mb-6">
+                How to structure utility variables, precise borders, and blur filters to achieve premium visual clarity in low-light view modes.
+              </p>
+            </div>
+            <a href="#" class="inline-flex items-center gap-1.5 text-xs text-neonAccent font-semibold hover:underline">
+              Read Article <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+          </article>
+
+          <!-- Article 3 -->
+          <article class="p-6 rounded-3xl glassmorphism flex flex-col justify-between group hover:border-neonAccent/20 transition-all duration-300 md:col-span-2 lg:col-span-1">
+            <div>
+              <div class="flex items-center gap-3 text-zinc-500 text-xs mb-4">
+                <span>January 15, 2025</span>
+                <span>•</span>
+                <span>8 min read</span>
+              </div>
+              <h3 class="text-lg font-bold text-white group-hover:text-neonAccent transition-colors mb-2">
+                Responsive Design Metrics: Redefining Grid Systems
+              </h3>
+              <p class="text-zinc-400 text-xs leading-relaxed mb-6">
+                A mathematical approach to setting responsive boundaries, adaptive layouts, and dynamic aspect ratios without visual layout breakage.
+              </p>
+            </div>
+            <a href="#" class="inline-flex items-center gap-1.5 text-xs text-neonAccent font-semibold hover:underline">
+              Read Article <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- NEWSLETTER SUBSCRIPTION -->
+      <section class="mt-28 pt-16 border-t border-white/5">
+        <div class="glassmorphism p-8 md:p-12 lg:p-16 rounded-[2.5rem] relative overflow-hidden">
+          <div class="absolute -bottom-16 -right-16 w-[300px] h-[300px] rounded-full bg-neonAccent/10 blur-[80px] pointer-events-none"></div>
+
+          <div class="max-w-2xl relative z-10 space-y-6">
+            <span class="text-neonAccent text-xs font-bold uppercase tracking-wider">Stay Informed</span>
+            <h2 class="text-2xl md:text-4xl font-extrabold text-white tracking-tight">
+              Get development insights delivered directly to your inbox.
+            </h2>
+            <p class="text-zinc-400 text-sm md:text-base">
+              A bi-weekly summary containing modern CSS strategies, visual engineering patterns, and responsive layout guidelines.
+            </p>
+
+            <form class="flex flex-col sm:flex-row gap-4 pt-2 max-w-lg" onsubmit="event.preventDefault();">
+              <input 
+                type="email" 
+                placeholder="Enter your email address" 
+                class="flex-1 px-5 py-3.5 rounded-full bg-zinc-950/60 border border-white/10 text-white text-sm placeholder-zinc-500 focus:outline-none focus:border-neonAccent transition"
+                required
+              >
+              <button 
+                type="submit" 
+                class="px-8 py-3.5 rounded-full bg-neonAccent text-zinc-950 font-bold hover:shadow-[0_0_20px_rgba(197,248,122,0.3)] transition-all duration-300 text-sm"
+              >
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT ME SECTION -->
+      <section class="mt-24 pt-16 border-t border-white/5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start py-6">
+          <div class="lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left space-y-6">
+            <div class="relative w-32 h-32 rounded-full overflow-hidden border-4 border-white/10 shadow-xl">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Profile avatar portrait" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold text-white">About Me</h3>
+              <p class="text-neonAccent text-sm font-medium mt-1">Creative Developer & UI Designer</p>
+            </div>
+            <div class="flex gap-4">
+              <a href="#" class="w-10 h-10 rounded-full bg-white/5 hover:bg-neonAccent hover:text-zinc-950 transition flex items-center justify-center"><i class="fa-brands fa-github text-sm"></i></a>
+              <a href="#" class="w-10 h-10 rounded-full bg-white/5 hover:bg-neonAccent hover:text-zinc-950 transition flex items-center justify-center"><i class="fa-brands fa-twitter text-sm"></i></a>
+              <a href="#" class="w-10 h-10 rounded-full bg-white/5 hover:bg-neonAccent hover:text-zinc-950 transition flex items-center justify-center"><i class="fa-brands fa-linkedin-in text-sm"></i></a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-6">
+            <h4 class="text-lg font-bold text-white uppercase tracking-wider text-xs text-center lg:text-left">The Philosophy</h4>
+            <p class="text-zinc-400 leading-relaxed text-sm md:text-base">
+              I am dedicated to crafting digital interfaces that feel polished, natural, and accessible. In my practice, visual fidelity is balanced carefully with performance, ensuring experiences load quickly, work on any resolution, and communicate clearly. Let's work together to build products that stand out.
+            </p>
+          </div>
+        </div>
+
+        <!-- INFINITE LOGO TICKER -->
+        <div class="relative w-full overflow-hidden py-12 border-t border-white/5 mt-12 bg-zinc-950/20">
+          <!-- Gradient Masks for Edge Fades -->
+          <div class="absolute left-0 top-0 bottom-0 w-12 md:w-32 bg-gradient-to-r from-zinc-950 to-transparent z-10 pointer-events-none"></div>
+          <div class="absolute right-0 top-0 bottom-0 w-12 md:w-32 bg-gradient-to-l from-zinc-950 to-transparent z-10 pointer-events-none"></div>
+
+          <div class="flex overflow-hidden select-none">
+            <div class="ticker-track flex">
+              <!-- Original Logo Set -->
+              <div class="flex justify-around items-center gap-16 px-8 shrink-0">
+                <span class="text-lg md:text-xl font-extrabold tracking-widest text-zinc-500 hover:text-neonAccent transition duration-300">UY LAB</span>
+                <span class="text-lg md:text-xl font-extrabold tracking-widest text-zinc-500 hover:text-neonAccent transition duration-300">SHERATON</span>
+                <span class="text-lg md:text-xl font-extrabold tracking-widest text-zinc-500 hover:text-neonAccent transition duration-300">UNILEVER</span>
+                <span class="text-lg md:text-xl font-extrabold tracking-widest text-zinc-500 hover:text-neonAccent transition duration-300">FLY EMIRATES</span>
+                <span class="text-lg md:text-xl font-extrabold tracking-widest text-zinc-500 hover:text-neonAccent transition duration-300">TEC BOND IT LIMITED</span>
+              </div>
+              <!-- Duplicated Logo Set to preserve infinite loop spacing -->
+              <div class="flex justify-around items-center gap-16 px-8 shrink-0" aria-hidden="true">
+                <span class="text-lg md:text-xl font-extrabold tracking-widest text-zinc-500 hover:text-neonAccent transition duration-300">UY LAB</span>
+                <span class="text-lg md:text-xl font-extrabold tracking-widest text-zinc-500 hover:text-neonAccent transition duration-300">SHERATON</span>
+                <span class="text-lg md:text-xl font-extrabold tracking-widest text-zinc-500 hover:text-neonAccent transition duration-300">UNILEVER</span>
+                <span class="text-lg md:text-xl font-extrabold tracking-widest text-zinc-500 hover:text-neonAccent transition duration-300">FLY EMIRATES</span>
+                <span class="text-lg md:text-xl font-extrabold tracking-widest text-zinc-500 hover:text-neonAccent transition duration-300">TEC BOND IT LIMITED</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+
+    <!-- PAGE 2: SERVICES VIEW (REALIGNED TO MATCH THE CORE WEB DESIGN PALETTE) -->
+    <div id="page-services" class="page-view hidden w-full bg-zinc-950 grid-overlay relative overflow-hidden py-16 px-6 rounded-3xl border border-white/5">
+      
+      <!-- Strong vertical soft green radiant glow running down the exact center -->
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[320px] md:w-[650px] h-full bg-neonAccent/10 blur-[150px] pointer-events-none z-0"></div>
+
+      <!-- Header Section -->
+      <div class="relative z-10 max-w-4xl mx-auto flex flex-col items-center mb-16 space-y-6">
+        <!-- Sub-header Meta Row -->
+        <div class="w-full flex items-center justify-between text-xs font-semibold tracking-wider text-zinc-400 uppercase">
+          <!-- Top Left rounded-square icon button with asterisk -->
+          <button class="w-9 h-9 rounded-xl bg-white/5 border border-white/15 flex items-center justify-center text-white hover:bg-white/10 transition">
+            <i class="fa-solid fa-asterisk text-xs"></i>
+          </button>
+          
+          <!-- Top Center badge -->
+          <span class="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-[10px] tracking-widest uppercase text-zinc-300">
+            Agen Cards
+          </span>
+
+          <!-- Top Right design text -->
+          <span class="text-zinc-400">2024 Design</span>
+        </div>
+
+        <!-- Headings -->
+        <div class="text-center space-y-4 pt-4">
+          <h2 class="text-4xl md:text-5xl font-medium text-white tracking-tight">
+            Services With Responsibility
+          </h2>
+          <p class="text-zinc-400 text-xs md:text-sm max-w-lg mx-auto uppercase tracking-wide leading-relaxed">
+            Develop Socially Responsible Card Products, Collaborate With Social Enterprises And Non-Profits, And Measure Impact Programs.
+          </p>
+        </div>
+      </div>
+
+      <!-- Main Content Bento/Masonry Grid Layout -->
+      <div class="relative z-10 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        
+        <!-- Column 1 (Left Column): Card A, Card C, Card E -->
+        <div class="flex flex-col gap-6 justify-between">
+          <!-- Card A -->
+          <div class="p-6 rounded-3xl dashboard-glass h-[180px] flex flex-col justify-between group hover:border-white/20 transition duration-300">
+            <div class="flex justify-between items-start">
+              <span class="text-[10px] text-zinc-400 uppercase tracking-widest">Earn Up To</span>
+              <button class="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white text-xs hover:bg-white/10 transition">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+            <h3 class="text-3xl font-bold text-white tracking-tight">9,9K</h3>
+          </div>
+
+          <!-- Card C (Left Edge) -->
+          <div class="p-6 rounded-3xl dashboard-glass h-[180px] flex flex-col justify-between group hover:border-white/20 transition duration-300">
+            <div class="flex justify-between items-start">
+              <span class="text-[10px] text-zinc-400 uppercase tracking-widest">New Upgrade</span>
+              <button class="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white text-xs hover:bg-white/10 transition">
+                <i class="fa-solid fa-check"></i>
+              </button>
+            </div>
+            <h3 class="text-3xl font-bold text-white tracking-tight">Social</h3>
+          </div>
+
+          <!-- Card E (Bottom Left) -->
+          <div class="p-6 rounded-3xl dashboard-glass h-[140px] flex flex-col justify-between group hover:border-white/20 transition duration-300">
+            <div class="flex justify-between items-start">
+              <span class="text-[10px] text-zinc-400 uppercase tracking-widest">Release Date</span>
+              <button class="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white text-xs hover:bg-white/10 transition">
+                <i class="fa-regular fa-calendar"></i>
+              </button>
+            </div>
+            <h3 class="text-xl font-bold text-zinc-500 tracking-tight">—</h3>
+          </div>
+        </div>
+
+        <!-- Column 2 (Center Column): Center Focal Card & Card F (Investment) -->
+        <div class="flex flex-col gap-6 justify-between">
+          <!-- Center Focal Card -->
+          <div class="p-5 rounded-[2.5rem] bg-white/[0.08] backdrop-blur-2xl border-2 border-white/20 shadow-[0_0_40px_rgba(255,255,255,0.05)] h-[384px] flex flex-col justify-between relative group overflow-hidden">
+            
+            <!-- Image Layer with Duotone lighting mask aligned with the green theme -->
+            <div class="absolute inset-0 z-0 opacity-85 group-hover:scale-105 transition-transform duration-700">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Focal portrait avatar" class="w-full h-full object-cover">
+              <!-- Duotone overlay gradient in sync with emerald and neon hues -->
+              <div class="absolute inset-0 bg-gradient-to-tr from-zinc-950/60 via-emerald-950/20 to-neonAccent/10 mix-blend-color"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent"></div>
+            </div>
+
+            <!-- Inner Card Top Bar -->
+            <div class="relative z-10 flex justify-between items-center">
+              <!-- Small Profile Pill -->
+              <div class="px-3 py-1.5 rounded-full bg-zinc-950/60 border border-white/10 flex items-center gap-2">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=60&q=80" class="w-4 h-4 rounded-full object-cover" alt="Alex Smith avatar">
+                <span class="text-[10px] font-bold text-white tracking-wide">Alex Smith</span>
+              </div>
+              <!-- Bookmark Button -->
+              <button class="w-8 h-8 rounded-full bg-zinc-950/60 border border-white/10 flex items-center justify-center text-white hover:bg-zinc-950 transition">
+                <i class="fa-regular fa-bookmark text-xs"></i>
+              </button>
+            </div>
+
+            <!-- Inner Card Bottom Action Row -->
+            <div class="relative z-10 flex justify-center gap-3">
+              <button class="w-10 h-10 rounded-full bg-zinc-950/60 border border-white/10 flex items-center justify-center text-white hover:bg-zinc-950 transition">
+                <i class="fa-regular fa-comment text-sm"></i>
+              </button>
+              <button class="w-10 h-10 rounded-full bg-zinc-950/60 border border-white/10 flex items-center justify-center text-white hover:bg-zinc-950 transition">
+                <i class="fa-regular fa-paper-plane text-sm"></i>
+              </button>
+              <button class="w-10 h-10 rounded-full bg-zinc-950/60 border border-white/10 flex items-center justify-center text-white hover:bg-zinc-950 transition">
+                <i class="fa-regular fa-heart text-sm"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Card F (Bottom Center) - Enhanced glow from the central emerald light -->
+          <div class="p-6 rounded-3xl dashboard-glass h-[140px] flex flex-col justify-between group border-neonAccent/20 shadow-[0_0_35px_rgba(197,248,122,0.1)] hover:border-neonAccent/35 transition duration-300">
+            <div class="flex justify-between items-start">
+              <span class="text-[10px] text-zinc-300 uppercase tracking-widest font-semibold">Investment</span>
+              <button class="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white text-xs hover:bg-white/10 transition">
+                <i class="fa-solid fa-wand-magic-sparkles text-neonAccent"></i>
+              </button>
+            </div>
+            <h3 class="text-xl font-bold text-zinc-500 tracking-tight">—</h3>
+          </div>
+        </div>
+
+        <!-- Column 3 (Right Column): Card B, Card D, Card G -->
+        <div class="flex flex-col gap-6 justify-between">
+          <!-- Card B -->
+          <div class="p-6 rounded-3xl dashboard-glass h-[180px] flex flex-col justify-between group hover:border-white/20 transition duration-300">
+            <div class="flex justify-between items-start">
+              <span class="text-[10px] text-zinc-400 uppercase tracking-widest">Program By</span>
+              <button class="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white text-xs hover:bg-white/10 transition">
+                <i class="fa-solid fa-layer-group text-[10px]"></i>
+              </button>
+            </div>
+            <h3 class="text-3xl font-bold text-white tracking-tight">Horizontal</h3>
+          </div>
+
+          <!-- Card D (Right Edge) -->
+          <div class="p-6 rounded-3xl dashboard-glass h-[180px] flex flex-col justify-between group hover:border-white/20 transition duration-300">
+            <div class="flex justify-between items-start">
+              <span class="text-[10px] text-zinc-400 uppercase tracking-widest">Get Any New</span>
+              <button class="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white text-xs hover:bg-white/10 transition">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+            <h3 class="text-3xl font-bold text-white tracking-tight">Credit</h3>
+          </div>
+
+          <!-- Card G (Bottom Right) -->
+          <div class="p-6 rounded-3xl dashboard-glass h-[140px] flex flex-col justify-between group hover:border-white/20 transition duration-300">
+            <div class="flex justify-between items-start">
+              <span class="text-[10px] text-zinc-400 uppercase tracking-widest">Investment For</span>
+              <button class="w-7 h-7 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white text-xs hover:bg-white/10 transition">
+                <i class="fa-regular fa-hand"></i>
+              </button>
+            </div>
+            <h3 class="text-xl font-bold text-zinc-500 tracking-tight">—</h3>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- PAGE 3: PROJECTS VIEW -->
+    <div id="page-projects" class="page-view hidden max-w-7xl mx-auto px-6 py-12 md:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+        <div>
+          <span class="text-neonAccent text-xs font-bold uppercase tracking-wider">Curated Collections</span>
+          <h2 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight mt-2">Projects</h2>
+        </div>
+        <p class="text-zinc-400 max-w-md text-sm md:text-base leading-relaxed">
+          Explore selective works showcasing visual design, structural fidelity, and modern front-end execution. Click any project to open in a new tab.
+        </p>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Project 1 -->
+        <a href="https://unsplash.com/photos/a-computer-screen-with-a-pattern-on-it-6_3z9n9FpTM" target="_blank" class="group relative block rounded-[2rem] overflow-hidden glassmorphism p-4 hover:border-neonAccent/30 transition-all duration-300">
+          <div class="relative aspect-[16/10] rounded-2xl overflow-hidden mb-6">
+            <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=800&q=80" alt="Project artwork" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
+          </div>
+          <div class="px-2 pb-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-neonAccent uppercase tracking-widest">UI/UX Design • Web3</span>
+              <span class="text-zinc-500 text-xs"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Tab</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white mt-2 group-hover:text-neonAccent transition-colors">Aether Digital Hub</h3>
+            <p class="text-zinc-400 text-sm mt-2 leading-relaxed">
+              Designed and prototype-built a futuristic landing dashboard with customized user wallets, showing high conversion rates.
+            </p>
+          </div>
+        </a>
+
+        <!-- Project 2 -->
+        <a href="https://unsplash.com/photos/a-multicolored-abstract-background-with-wavy-lines-r4Y_8_Nf8_0" target="_blank" class="group relative block rounded-[2rem] overflow-hidden glassmorphism p-4 hover:border-neonAccent/30 transition-all duration-300">
+          <div class="relative aspect-[16/10] rounded-2xl overflow-hidden mb-6">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" alt="Project artwork" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
+          </div>
+          <div class="px-2 pb-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-neonAccent uppercase tracking-widest">Development • Architecture</span>
+              <span class="text-zinc-500 text-xs"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Tab</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white mt-2 group-hover:text-neonAccent transition-colors">Nova UI Architecture</h3>
+            <p class="text-zinc-400 text-sm mt-2 leading-relaxed">
+              Constructed a complete front-end component framework implementing clean styles and smooth micro-interactions.
+            </p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+
+    <!-- PAGE 4: HIGH-INTERACTIVE ABOUT VIEW -->
+    <div id="page-about" class="page-view hidden w-full relative overflow-hidden py-12 md:py-20">
+      
+      <!-- RADIAL BACKGROUND BACKLIGHTS -->
+      <div class="absolute top-[10%] left-[20%] w-[500px] h-[500px] rounded-full bg-orange-500/15 aurora-glow pointer-events-none z-0"></div>
+      <div class="absolute top-[40%] right-[10%] w-[600px] h-[600px] rounded-full bg-pink-500/15 aurora-glow pointer-events-none z-0"></div>
+      <div class="absolute bottom-[20%] left-[10%] w-[500px] h-[500px] rounded-full bg-purple-500/10 aurora-glow pointer-events-none z-0"></div>
+
+      <div class="max-w-7xl mx-auto px-6 relative z-10 space-y-24">
+        
+        <!-- 1. HERO SECTION -->
+        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Floating Glass Card Left -->
+          <div class="hidden lg:flex absolute left-4 top-[20%] about-glass p-4 rounded-2xl flex-col gap-1.5 shadow-lg z-20 animate-bounce" style="animation-duration: 6s;">
+            <div class="flex items-center gap-2 text-orange-500">
+              <i class="fa-solid fa-hourglass-half text-sm"></i>
+              <span class="text-xs font-bold uppercase tracking-wider">Experience</span>
+            </div>
+            <p class="text-white font-extrabold text-sm">6+ Years Active</p>
+          </div>
+
+          <!-- Floating Glass Card Right -->
+          <div class="hidden lg:flex absolute right-4 top-[40%] about-glass p-4 rounded-2xl flex-col gap-1.5 shadow-lg z-20 animate-bounce" style="animation-duration: 8s;">
+            <div class="flex items-center gap-2 text-pink-500">
+              <i class="fa-solid fa-graduation-cap text-sm"></i>
+              <span class="text-xs font-bold uppercase tracking-wider">Education</span>
+            </div>
+            <p class="text-white font-extrabold text-sm">B.Sc. CS & Eng.</p>
+          </div>
+
+          <!-- Central Content -->
+          <div class="lg:col-span-12 flex flex-col items-center text-center space-y-8">
+            <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-1.5 rounded-full">
+              <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+              <span class="text-xs font-semibold tracking-wide text-zinc-300 uppercase">Creative Roadmap</span>
+            </div>
+
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.1] max-w-4xl">
+              Visual Thinker & <span class="about-text-gradient">Designer</span>
+            </h1>
+
+            <p class="text-zinc-400 text-base md:text-lg max-w-2xl leading-relaxed">
+              Over 6 years of experience blending UI/UX aesthetics, web theme development, and immersive 3D animation.
+            </p>
+
+            <!-- Floating Cards for Mobile view -->
+            <div class="grid grid-cols-2 gap-4 w-full max-w-md lg:hidden">
+              <div class="about-glass p-4 rounded-2xl text-center">
+                <span class="text-xs font-semibold text-orange-400 block mb-1">Experience</span>
+                <span class="text-white font-extrabold text-sm">6+ Years Active</span>
+              </div>
+              <div class="about-glass p-4 rounded-2xl text-center">
+                <span class="text-xs font-semibold text-pink-400 block mb-1">Education</span>
+                <span class="text-white font-extrabold text-sm">B.Sc. CS & Eng.</span>
+              </div>
+            </div>
+
+            <!-- Center 3D Abstract Placeholder -->
+            <div class="w-full max-w-lg aspect-video rounded-3xl overflow-hidden relative group mt-8">
+              <div class="absolute inset-0 bg-gradient-to-tr from-orange-500/20 via-pink-500/20 to-purple-500/10 mix-blend-screen rounded-3xl z-10 pointer-events-none"></div>
+              <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" alt="3D Abstract Artwork" class="w-full h-full object-cover rounded-3xl transform group-hover:scale-105 transition-transform duration-700 ease-out">
+              <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent z-10"></div>
+              <div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 about-glass px-4 py-2 rounded-xl text-xs text-zinc-200">
+                ✦ Isometric Form Study ✦
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. SLANTED MARQUEE -->
+        <div class="relative w-full overflow-hidden py-6 bg-gradient-to-r from-orange-500 via-pink-600 to-purple-600 transform -rotate-2 -mx-6 md:-mx-12 scale-105 z-20 shadow-xl">
+          <div class="flex overflow-hidden select-none whitespace-nowrap">
+            <div class="marquee-track flex gap-8 text-sm md:text-base font-bold text-white uppercase tracking-wider">
+              <span>UI/UX Design ✦ 3D Motion ✦ Flutter ✦ Web Themes ✦ Cinema 4D ✦ Blender ✦ UI/UX Design ✦ 3D Motion ✦ Flutter ✦ Web Themes ✦ Cinema 4D ✦ Blender ✦ UI/UX Design ✦ 3D Motion ✦ Flutter ✦ Web Themes ✦ Cinema 4D ✦ Blender ✦ UI/UX Design ✦ 3D Motion ✦ Flutter ✦ Web Themes ✦ Cinema 4D ✦ Blender ✦</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. SERVICES SECTION -->
+        <div class="space-y-12">
+          <div class="text-center space-y-4">
+            <span class="text-orange-500 text-xs font-bold uppercase tracking-widest">Capabilities</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight">Our Services</h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Left Details -->
+            <div class="lg:col-span-6 space-y-6">
+              <h3 class="text-2xl md:text-3xl font-extrabold text-white">UI/UX & Web Development</h3>
+              <p class="text-zinc-400 text-sm md:text-base leading-relaxed">
+                I translate architectural constraints into highly fluid digital environments. Through custom typographic hierarchy, robust interface systems, and low-latency interaction logic, I create applications that offer structured usability.
+              </p>
+              
+              <!-- List with custom checkmark icons -->
+              <ul class="space-y-3">
+                <li class="flex items-center gap-3 text-sm text-zinc-200">
+                  <span class="w-5 h-5 rounded-full bg-orange-500/20 text-orange-400 flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>
+                  User Interface Design
+                </li>
+                <li class="flex items-center gap-3 text-sm text-zinc-200">
+                  <span class="w-5 h-5 rounded-full bg-pink-500/20 text-pink-400 flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>
+                  Cross-Platform Development
+                </li>
+                <li class="flex items-center gap-3 text-sm text-zinc-200">
+                  <span class="w-5 h-5 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center text-xs"><i class="fa-solid fa-check"></i></span>
+                  3D Motion Graphics
+                </li>
+              </ul>
+
+              <div class="pt-2">
+                <button onclick="switchPage('contact')" class="px-6 py-3 rounded-full border border-orange-500 text-orange-400 font-semibold text-sm hover:bg-orange-500 hover:text-zinc-950 transition-all duration-300">
+                  Learn More
+                </button>
+              </div>
+            </div>
+
+            <!-- Right 3D Mockup Graphic Placeholder -->
+            <div class="lg:col-span-6 flex justify-center items-center">
+              <div class="relative w-full max-w-md aspect-square rounded-[2rem] about-glass p-6 flex items-center justify-center overflow-hidden group">
+                <div class="absolute inset-0 bg-gradient-to-br from-orange-500/10 via-pink-500/5 to-transparent pointer-events-none"></div>
+                <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=600&q=80" alt="UI isometric study" class="w-full h-full object-cover rounded-2xl opacity-80 group-hover:opacity-100 transition duration-500">
+                <div class="absolute bottom-8 left-8 right-8 p-4 rounded-xl bg-zinc-950/80 backdrop-blur border border-white/5 flex justify-between items-center z-10">
+                  <div>
+                    <p class="text-xs font-bold text-white uppercase tracking-wider">Device Mockup</p>
+                    <p class="text-[10px] text-zinc-400">Interactive Interface V4</p>
+                  </div>
+                  <i class="fa-solid fa-cube text-pink-500 text-lg"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. STATISTICS STRIP -->
+        <div class="about-glass p-6 md:p-8 rounded-[2rem] relative overflow-hidden">
+          <div class="absolute -top-12 -left-12 w-48 h-48 bg-orange-500/10 rounded-full blur-3xl"></div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 divide-y md:divide-y-0 md:divide-x divide-white/10 items-center justify-center text-center">
+            
+            <div class="pt-4 md:pt-0">
+              <span class="block text-3xl md:text-4xl font-extrabold text-white">6+ Yrs</span>
+              <span class="block text-zinc-500 text-xs mt-1 uppercase tracking-wider">Experience</span>
+            </div>
+            
+            <div class="pt-4 md:pt-0">
+              <span class="block text-3xl md:text-4xl font-extrabold text-white">4+</span>
+              <span class="block text-zinc-500 text-xs mt-1 uppercase tracking-wider">Core Tools</span>
+            </div>
+            
+            <div class="pt-4 md:pt-0">
+              <span class="block text-3xl md:text-4xl font-extrabold text-white">100%</span>
+              <span class="block text-zinc-500 text-xs mt-1 uppercase tracking-wider">Responsive</span>
+            </div>
+            
+            <div class="pt-4 md:pt-0">
+              <span class="block text-3xl md:text-4xl font-extrabold text-white">24/7</span>
+              <span class="block text-zinc-500 text-xs mt-1 uppercase tracking-wider">Creative Flow</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 5. TESTIMONIALS / FEEDBACK SECTION -->
+        <div class="space-y-12">
+          <div class="text-center space-y-4">
+            <span class="text-pink-500 text-xs font-bold uppercase tracking-widest">Endorsements</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight">Client Feedback</h2>
+          </div>
+
+          <!-- Testimonials Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div class="p-6 rounded-3xl about-glass flex flex-col justify-between space-y-6 relative group hover:border-orange-500/20 transition duration-300">
+              <div class="space-y-4">
+                <!-- Rating Row -->
+                <div class="flex gap-1 text-orange-400 text-xs">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-zinc-300 text-xs leading-relaxed">
+                  "Naymur is an exceptionally detailed engineer. The fidelity of his UI mocks and the clean responsiveness of his Tailwind structures transformed our workflow."
+                </p>
+              </div>
+              <div class="flex items-center gap-3">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Client Avatar" class="w-8 h-8 rounded-full object-cover">
+                <div>
+                  <h4 class="text-xs font-bold text-white">Sarah Jenkins</h4>
+                  <p class="text-[10px] text-zinc-500">Product Lead, Aether Corp</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="p-6 rounded-3xl about-glass flex flex-col justify-between space-y-6 relative group hover:border-pink-500/20 transition duration-300">
+              <div class="space-y-4">
+                <!-- Rating Row -->
+                <div class="flex gap-1 text-pink-400 text-xs">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-zinc-300 text-xs leading-relaxed">
+                  "Highly capable web and 3D designer. He understood our complex requirements easily and implemented highly polished, performance-minded animations."
+                </p>
+              </div>
+              <div class="flex items-center gap-3">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Client Avatar" class="w-8 h-8 rounded-full object-cover">
+                <div>
+                  <h4 class="text-xs font-bold text-white">Marcus Vance</h4>
+                  <p class="text-[10px] text-zinc-500">Design Director, Vector Lab</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="p-6 rounded-3xl about-glass flex flex-col justify-between space-y-6 relative group hover:border-purple-500/20 transition duration-300">
+              <div class="space-y-4">
+                <!-- Rating Row -->
+                <div class="flex gap-1 text-purple-400 text-xs">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-zinc-300 text-xs leading-relaxed">
+                  "The visual clarity and organization of Naymur's components made integrating client-side assets incredibly simple. An excellent collaborator."
+                </p>
+              </div>
+              <div class="flex items-center gap-3">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Client Avatar" class="w-8 h-8 rounded-full object-cover">
+                <div>
+                  <h4 class="text-xs font-bold text-white">Elena Rostova</h4>
+                  <p class="text-[10px] text-zinc-500">Co-Founder, CoreTech</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carousel Indicators -->
+          <div class="flex justify-center items-center gap-2 mt-8">
+            <span class="w-6 h-1 rounded bg-orange-500"></span>
+            <span class="w-2 h-1 rounded bg-zinc-700"></span>
+            <span class="w-2 h-1 rounded bg-zinc-700"></span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- PAGE 5: CONTACT VIEW -->
+    <div id="page-contact" class="page-view hidden max-w-7xl mx-auto px-6 py-12 md:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Contact Intro Left -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="text-neonAccent text-xs font-bold uppercase tracking-wider">Inquiries & Proposals</span>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight mt-2">Let's Connect</h2>
+          </div>
+          <p class="text-zinc-400 leading-relaxed text-sm">
+            I am currently accepting select project proposals and visual consulting contracts. Please submit the form or reach out through direct channels.
+          </p>
+          <div class="space-y-3.5 pt-4 text-sm text-zinc-300">
+            <p class="flex items-center gap-3"><i class="fa-solid fa-envelope text-neonAccent"></i> hello@auraportfolio.dev</p>
+            <p class="flex items-center gap-3"><i class="fa-solid fa-phone text-neonAccent"></i> +1 (234) 567-890</p>
+            <p class="flex items-center gap-3"><i class="fa-solid fa-location-dot text-neonAccent"></i> San Francisco, CA (Remote)</p>
+          </div>
+        </div>
+
+        <!-- Contact Form Right -->
+        <div class="lg:col-span-7 p-8 rounded-3xl glassmorphism">
+          <form class="space-y-6" onsubmit="event.preventDefault();">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="space-y-2">
+                <label class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Your Name</label>
+                <input type="text" placeholder="Alex Rivera" class="w-full px-5 py-3 rounded-xl bg-zinc-950 border border-white/10 text-white text-sm focus:outline-none focus:border-neonAccent transition" required>
+              </div>
+              <div class="space-y-2">
+                <label class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Email Address</label>
+                <input type="email" placeholder="alex@domain.com" class="w-full px-5 py-3 rounded-xl bg-zinc-950 border border-white/10 text-white text-sm focus:outline-none focus:border-neonAccent transition" required>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <label class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Project Objective</label>
+              <textarea placeholder="Tell me about your project design or development objectives..." rows="4" class="w-full px-5 py-3 rounded-xl bg-zinc-950 border border-white/10 text-white text-sm focus:outline-none focus:border-neonAccent transition" required></textarea>
+            </div>
+            <button type="submit" class="px-8 py-4 rounded-full bg-neonAccent text-zinc-950 font-bold hover:shadow-[0_0_20px_rgba(197,248,122,0.3)] hover:scale-[1.01] active:scale-[0.99] transition duration-300">
+              Submit Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- GLOBAL STATIC FOOTER -->
+    <footer class="max-w-7xl mx-auto px-6 pt-12 pb-12 border-t border-white/5 mt-16">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-sm">
+        <div class="space-y-4">
+          <h5 class="font-bold text-white uppercase tracking-wider text-xs">Navigation</h5>
+          <ul class="space-y-2 text-zinc-400 text-xs">
+            <li><button onclick="switchPage('home')" class="hover:text-neonAccent transition text-left">Home</button></li>
+            <li><button onclick="switchPage('services')" class="hover:text-neonAccent transition text-left">Services</button></li>
+            <li><button onclick="switchPage('projects')" class="hover:text-neonAccent transition text-left">Projects</button></li>
+            <li><button onclick="switchPage('about')" class="hover:text-neonAccent transition text-left">About</button></li>
+            <li><button onclick="switchPage('contact')" class="hover:text-neonAccent transition text-left">Contact</button></li>
+          </ul>
+        </div>
+        <div class="space-y-4">
+          <h5 class="font-bold text-white uppercase tracking-wider text-xs">Latest Projects</h5>
+          <ul class="space-y-2 text-zinc-400 text-xs">
+            <li><a href="https://unsplash.com/photos/a-computer-screen-with-a-pattern-on-it-6_3z9n9FpTM" target="_blank" class="hover:text-neonAccent transition">Aether Digital Hub</a></li>
+            <li><a href="https://unsplash.com/photos/a-multicolored-abstract-background-with-wavy-lines-r4Y_8_Nf8_0" target="_blank" class="hover:text-neonAccent transition">Nova UI Architecture</a></li>
+          </ul>
+        </div>
+        <div class="space-y-4">
+          <h5 class="font-bold text-white uppercase tracking-wider text-xs">Contracting</h5>
+          <ul class="space-y-2 text-zinc-400 text-xs">
+            <li><a href="#" class="hover:text-neonAccent transition">Consultation</a></li>
+            <li><a href="#" class="hover:text-neonAccent transition">Pricing Guide</a></li>
+          </ul>
+        </div>
+        <div class="space-y-4">
+          <h5 class="font-bold text-white uppercase tracking-wider text-xs">Contact</h5>
+          <ul class="space-y-2 text-zinc-400 text-xs">
+            <li><a href="tel:+1234567890" class="hover:text-neonAccent transition">Call Agent</a></li>
+            <li><a href="mailto:hello@auraportfolio.dev" class="hover:text-neonAccent transition">Inquire Email</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Final Legal -->
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-16 pt-8 border-t border-white/5 text-xs text-zinc-500">
+        <p>&copy; Aura Portfolio Inc. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-zinc-300 transition">Privacy Policy</a>
+          <a href="#" class="hover:text-zinc-300 transition">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- INTERACTIVE ROUTER & ANIMATED CURSOR SCRIPT -->
+  <script>
+    // 1. Organic Liquid Stretch Cursor Logic
+    const cursor = document.getElementById('liquid-cursor');
+    
+    let mouse = { x: 0, y: 0 };
+    let pos = { x: 0, y: 0 };
+    let lastMouse = { x: 0, y: 0 };
+    let speed = 0;
+    let cursorActive = false;
+    let hovering = false;
+
+    window.addEventListener('mousemove', (e) => {
+      if (!cursorActive) {
+        cursor.style.opacity = '1';
+        cursorActive = true;
+      }
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    document.addEventListener('mouseleave', () => {
+      cursor.style.opacity = '0';
+      cursorActive = false;
+    });
+
+    // Spring interpolation & deformation animation loop
+    function animateLiquidCursor() {
+      if (cursorActive) {
+        // Smooth positioning delay
+        const dx = mouse.x - pos.x;
+        const dy = mouse.y - pos.y;
+        
+        pos.x += dx * 0.16;
+        pos.y += dy * 0.16;
+
+        // Calculate travel speed vector for stretch scaling
+        const travelX = mouse.x - lastMouse.x;
+        const travelY = mouse.y - lastMouse.y;
+        speed = Math.sqrt(travelX * travelX + travelY * travelY);
+
+        lastMouse.x = mouse.x;
+        lastMouse.y = mouse.y;
+
+        // Dynamic angle calculation based on motion trajectory
+        const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+
+        // Velocity scale boundaries (cap stretching factor)
+        const stretchFactor = Math.min(speed * 0.04, 0.55);
+
+        if (hovering) {
+          // Expanded static circle snapped to hover targets
+          cursor.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%) scale(2.2)`;
+        } else {
+          // Stretched velocity organic liquid shape
+          cursor.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%) rotate(${angle}deg) scale(${1 + stretchFactor}, ${1 - stretchFactor})`;
+        }
+      }
+      requestAnimationFrame(animateLiquidCursor);
+    }
+    requestAnimationFrame(animateLiquidCursor);
+
+    // Event Delegation to manage morph states on interactive components
+    document.addEventListener('mouseover', (e) => {
+      if (e.target.closest('a, button, [onclick]')) {
+        hovering = true;
+        cursor.style.backgroundColor = 'rgba(197, 248, 122, 0.12)';
+        cursor.style.borderColor = '#C5F87A';
+        cursor.style.borderWidth = '1px';
+        cursor.style.boxShadow = '0 0 30px rgba(197, 248, 122, 0.6)';
+      }
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (e.target.closest('a, button, [onclick]')) {
+        hovering = false;
+        cursor.style.backgroundColor = '#C5F87A';
+        cursor.style.borderColor = 'transparent';
+        cursor.style.borderWidth = '0px';
+        cursor.style.boxShadow = '0 0 20px rgba(197, 248, 122, 0.35)';
+      }
+    });
+
+
+    // 2. Client-side Page Router
+    function switchPage(pageId) {
+      // Hide all pages
+      const pages = document.querySelectorAll('.page-view');
+      pages.forEach(page => {
+        page.classList.add('hidden');
+      });
+
+      // Remove active navigation classes
+      const links = document.querySelectorAll('.nav-link');
+      links.forEach(link => {
+        link.classList.remove('text-white', 'font-semibold');
+        link.classList.add('text-zinc-400');
+      });
+
+      // Show target page
+      const activePage = document.getElementById(`page-${pageId}`);
+      if (activePage) {
+        activePage.classList.remove('hidden');
+      }
+
+      // Format target navigation link
+      const activeLink = document.getElementById(`nav-${pageId}`);
+      if (activeLink) {
+        activeLink.classList.remove('text-zinc-400');
+        activeLink.classList.add('text-white', 'font-semibold');
+      }
+
+      // Scroll smoothly to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Toggle Mobile Navigation Drawer Menu
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('menu-icon');
+      if (menu.classList.contains('hidden')) {
+        menu.classList.remove('hidden');
+        icon.classList.remove('fa-bars');
+        icon.classList.add('fa-xmark');
+      } else {
+        menu.classList.add('hidden');
+        icon.classList.remove('fa-xmark');
+        icon.classList.add('fa-bars');
+      }
+    }
+
+    // Initialize application state
+    document.addEventListener("DOMContentLoaded", () => {
+      switchPage('home');
+    });
+  </script>
+
+</body>
+</html>
